@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://take-smart-media-lab.github.io/maskclean/sitemap.xml

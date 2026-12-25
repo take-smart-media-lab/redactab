@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaskClean — 画面共有の機密情報ぼかし＆ダミー置換 Chrome拡張機能 | Screen Share Blur & Fake Data</title>
+  <meta
+    name="description"
+    content="Zoom・Google Meetの画面共有やマニュアル撮影前に、メール・電話番号・金額・インボイス番号・社名をワンクリックでぼかし＆自然なダミー文字に置換。100%ローカル処理・最小権限で普段のWebサイトを壊さないChrome拡張機能。"
+  />
+  <meta property="og:title" content="MaskClean — 画面共有の機密情報ぼかし＆ダミー置換 Chrome拡張機能" />
+  <meta
+    property="og:description"
+    content="サイトを壊さない最小権限設計。日本実務フォーマット（インボイス番号・円金額・社名）対応＆ダミーデータ置換モード搭載。100%オンデバイス処理。"
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MaskClean",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome, Edge, Brave (Chromium)",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "5", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "29", "priceCurrency": "USD" }
+    ],
+    "description": "100% on-device Chrome extension that blurs, redacts, or replaces sensitive client data (emails, phone numbers, prices, Japanese invoice numbers, company names, API keys) with realistic fake data before screen sharing or screenshots."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "閲覧中のWebページのデータは外部サーバーに送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。MaskCleanは100%お使いのブラウザ内で完結します。ページ内容・URL・スクリーンショットが外部サーバーへ送信されることは一切ありません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "他のぼかし拡張機能のように、普段使っているサイトが表示崩れしたり重くなったりしませんか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MaskCleanは全サイト常時アクセス権限（all_urls）を要求せず、ボタンを押した現在のタブ（activeTab）にのみ動作します。未使用時はどのWebサイトにも一切影響を与えません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ダミー置換モードで書き換えた文字は、元のデータに影響しますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "表示上のテキストを一時的に差し替えるだけで、フォーム入力欄やサーバー側のデータベースは変更しません。ワンクリック（Alt+Shift+R）で即座に元の表示に戻せます。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon128.png" alt="MaskClean icon" width="30" height="30" />
+        <span>MaskClean</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" data-ja="機能" data-en="Features">機能</a>
+        <a href="#comparison" data-ja="他ツールとの違い" data-en="Comparison">他ツールとの違い</a>
+        <a href="#pricing" data-ja="料金" data-en="Pricing">料金</a>
+        <a href="#faq" data-ja="よくある質問" data-en="FAQ">よくある質問</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langSwitchBtn" class="lang-switch" type="button">English</button>
+        <a
+          id="headerCta"
+          href="#pricing"
+          class="btn btn-primary btn-sm"
+          data-ja="Chromeに追加（無料）"
+          data-en="Add to Chrome — Free"
+        >Chromeに追加（無料）</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Live Demo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p
+            class="hero-eyebrow"
+            data-ja="CHROME / EDGE / BRAVE ・ 100% ON-DEVICE"
+            data-en="CHROME / EDGE / BRAVE · 100% ON-DEVICE"
+          >CHROME / EDGE / BRAVE ・ 100% ON-DEVICE</p>
+
+          <h1
+            data-ja="画面共有の機密情報を、1秒でぼかし＆自然なダミー置換。"
+            data-en="Blur or fake-mask sensitive client data in 1 second before you share."
+          >画面共有の機密情報を、1秒でぼかし＆自然なダミー置換。</h1>
+
+          <p
+            class="hero-lead"
+            data-ja="Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。"
+            data-en="Hide client names, emails, prices, tax IDs, and API keys before Zoom calls, Loom demos, or help docs. Zero-impact activeTab design means MaskClean never slows down or breaks websites when you aren't using it."
+          >Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。</p>
+
+          <div class="hero-cta">
+            <a
+              id="heroInstallBtn"
+              href="#pricing"
+              class="btn btn-primary"
+              data-ja="無料でChromeに追加する"
+              data-en="Install Free on Chrome"
+            >無料でChromeに追加する</a>
+            <a
+              href="#comparison"
+              class="btn btn-secondary"
+              data-ja="他ツールとの違いを見る"
+              data-en="Why MaskClean?"
+            >他ツールとの違いを見る</a>
+          </div>
+
+          <ul class="trust-list">
+            <li><span class="trust-check">✓</span> <span data-ja="ページ内容は外部送信ゼロ" data-en="Zero cloud uploads">ページ内容は外部送信ゼロ</span></li>
+            <li><span class="trust-check">✓</span> <span data-ja="最小権限（サイト破損ゼロ）" data-en="Zero-break activeTab">最小権限（サイト破損ゼロ）</span></li>
+            <li><span class="trust-check">✓</span> <span data-ja="日本語・英語両対応" data-en="JP & EN business formats">日本語・英語両対応</span></li>
+          </ul>
+        </div>
+
+        <!-- Live Interactive Sandbox -->
+        <div id="liveDemoShell" class="demo-shell demo-mode-fake" aria-label="Interactive MaskClean Demo">
+          <div class="demo-topbar">
+            <div class="demo-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="demo-url">app.example-billing.jp/invoices</div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="mode-tabs" role="group" aria-label="Demo mask mode">
+              <button type="button" class="mode-tab" data-demo-mode="original" data-ja="原文" data-en="Original">原文</button>
+              <button type="button" class="mode-tab" data-demo-mode="blur" data-ja="ぼかし" data-en="Blur">ぼかし</button>
+              <button type="button" class="mode-tab" data-demo-mode="redact" data-ja="黒塗り" data-en="Redact">黒塗り</button>
+              <button type="button" class="mode-tab is-active" data-demo-mode="fake" data-ja="ダミー置換" data-en="Fake Data">ダミー置換</button>
+            </div>
+            <span class="demo-hint" data-ja="モード切替＆行クリックでお試し" data-en="Switch mode or click any row">モード切替＆行クリックでお試し</span>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-kpis">
+              <div class="demo-kpi" data-clickable-blur>
+                <div class="demo-kpi-label" data-ja="今月の確定売上" data-en="Monthly Revenue">今月の確定売上</div>
+                <div class="demo-kpi-val">
+                  <span class="mask-token" data-orig="¥4,820,000" data-fake="¥120,000" data-orig-en="$48,200.00" data-fake-en="$1,200.00">¥120,000</span>
+                </div>
+              </div>
+              <div class="demo-kpi" data-clickable-blur>
+                <div class="demo-kpi-label" data-ja="未入金残高" data-en="Open Invoices">未入金残高</div>
+                <div class="demo-kpi-val">
+                  <span class="mask-token" data-orig="1,250,000円" data-fake="12,000円" data-orig-en="$12,500.00" data-fake-en="$420.00">12,000円</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-table-wrap">
+              <table class="demo-table">
+                <thead>
+                  <tr>
+                    <th data-ja="取引先" data-en="Client">取引先</th>
+                    <th data-ja="連絡先" data-en="Contact">連絡先</th>
+                    <th data-ja="登録番号 / 金額" data-en="Tax ID / Amount">登録番号 / 金額</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-clickable-blur>
+                    <td>
+                      <span class="mask-token" data-orig="株式会社ネクスト商事" data-fake="株式会社サンプル商事" data-orig-en="Northwind Trading Co." data-fake-en="Acme Demo Corp.">株式会社サンプル商事</span><br />
+                      <span class="mask-token" data-orig="佐藤 健太様" data-fake="山田 太郎様" data-orig-en="Alex Morgan" data-fake-en="Jordan Taylor">山田 太郎様</span>
+                    </td>
+                    <td>
+                      <span class="mask-token" data-orig="k.sato@next-shoji.co.jp" data-fake="demo-user@example.com">demo-user@example.com</span><br />
+                      <span class="mask-token" data-orig="03-5555-1234" data-fake="03-0000-0000" data-orig-en="(415) 890-1234" data-fake-en="(555) 010-2040">03-0000-0000</span>
+                    </td>
+                    <td>
+                      <span class="mask-token" data-orig="T1234567890123" data-fake="T0000000000000">T0000000000000</span><br />
+                      <span class="mask-token" data-orig="¥1,650,000" data-fake="¥12,000" data-orig-en="$16,500.00" data-fake-en="$120.00">¥12,000</span>
+                    </td>
+                  </tr>
+                  <tr data-clickable-blur>
+                    <td>
+                      <span class="mask-token" data-orig="合同会社クラウド企画" data-fake="株式会社デモテック" data-orig-en="Apex Cloud Partners" data-fake-en="Sample Tech LLC">株式会社デモテック</span><br />
+                      <span class="mask-token" data-orig="高橋 美咲様" data-fake="佐藤 花子様" data-orig-en="Maya Chen" data-fake-en="Sam Rivera">佐藤 花子様</span>
+                    </td>
+                    <td>
+                      <span class="mask-token" data-orig="misaki@cloud-kikaku.jp" data-fake="contact@example.jp">contact@example.jp</span><br />
+                      <span class="mask-token" data-orig="090-8765-4321" data-fake="03-0000-0000" data-orig-en="(212) 445-8890" data-fake-en="(555) 010-2040">03-0000-0000</span>
+                    </td>
+                    <td>
+                      <span class="mask-token" data-orig="〒150-0001" data-fake="〒100-0000" data-orig-en="INV-90284" data-fake-en="INV-00001">〒100-0000</span><br />
+                      <span class="mask-token" data-orig="880,000円" data-fake="12,000円" data-orig-en="$8,800.00" data-fake-en="$120.00">12,000円</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="demo-secret">
+              <span>API: <span class="mask-token" data-orig="sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz" data-fake="sk-demo-xxxxxxxxxxxxxxxxxxxx">sk-demo-xxxxxxxxxxxxxxxxxxxx</span></span>
+              <span>Card: <span class="mask-token" data-orig="4111-1111-1111-1111" data-fake="4242-****-****-0000">4242-****-****-0000</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker" data-ja="FEATURES" data-en="FEATURES">FEATURES</div>
+          <h2
+            data-ja="録画後のモザイク編集をゼロにする、実務特化の3つの設計"
+            data-en="Built for real client demos, onboarding videos, and support docs"
+          >録画後のモザイク編集をゼロにする、実務特化の3つの設計</h2>
+          <p
+            data-ja="「ただぼかすだけ」で終わりません。見栄え・安全性・日本の実務フォーマットまで現場基準で設計しました。"
+            data-en="More than basic blur—designed for spotless recordings, strict browser security, and real business formats."
+          >「ただぼかすだけ」で終わりません。見栄え・安全性・日本の実務フォーマットまで現場基準で設計しました。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01 / FAKE DATA MODE</div>
+            <h3 data-ja="プロ品質の「ダミー置換モード」" data-en="Reversible Fake Data Mode">プロ品質の「ダミー置換モード」</h3>
+            <p
+              data-ja="顧客名や金額をボヤけたモザイクで潰すのではなく、「株式会社サンプル商事」「¥12,000」のような自然なダミー文字に一括置換。同じ社名は画面内で一貫して同じダミー名になり、デモ動画やマニュアルが美しく仕上がります。"
+              data-en="Instead of messy fuzzy rectangles, swap real client names, emails, and prices with clean, consistent demo values—then restore the original screen in one click with Alt+Shift+R."
+            >顧客名や金額をボヤけたモザイクで潰すのではなく、「株式会社サンプル商事」「¥12,000」のような自然なダミー文字に一括置換。同じ社名は画面内で一貫して同じダミー名になり、デモ動画やマニュアルが美しく仕上がります。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">02 / JAPAN & GLOBAL PII</div>
+            <h3 data-ja="日本の実務データに完全対応" data-en="Global + Japan Business Detection">日本の実務データに完全対応</h3>
+            <p
+              data-ja="海外ツールが見落とす「インボイス登録番号（T+13桁）」「法人番号」「全角電話番号」「¥／円／万円表記」「〒郵便番号・住所」「株式会社〇〇・〇〇様」を自動検出。クレカ番号はLuhn検証で誤爆も防ぎます。"
+              data-en="Auto-detects emails, international & Japanese phones (even full-width), Luhn-verified credit cards, OpenAI/GitHub/AWS API keys, currencies (¥/$), postal addresses, and invoice/tax IDs."
+            >海外ツールが見落とす「インボイス登録番号（T+13桁）」「法人番号」「全角電話番号」「¥／円／万円表記」「〒郵便番号・住所」「株式会社〇〇・〇〇様」を自動検出。クレカ番号はLuhn検証で誤爆も防ぎます。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">03 / ZERO-BREAK SECURITY</div>
+            <h3 data-ja="最小権限＆100%オンデバイス" data-en="Zero-Break Minimal Permissions">最小権限＆100%オンデバイス</h3>
+            <p
+              data-ja="「すべてのWebサイトのデータを読み取る」権限は要求しません。アイコンを押したタブにだけ動作するため、普段使うサイトが重くなったり表示崩れする心配がなく、企業の情シス審査にも通りやすい構成です。"
+              data-en="No scary all-sites permission. MaskClean only runs on the active tab when you click it—never breaking everyday browsing and never uploading page content to any server."
+            >「すべてのWebサイトのデータを読み取る」権限は要求しません。アイコンを押したタブにだけ動作するため、普段使うサイトが重くなったり表示崩れする心配がなく、企業の情シス審査にも通りやすい構成です。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker" data-ja="COMPARISON" data-en="COMPARISON">COMPARISON</div>
+          <h2
+            data-ja="従来の画面ぼかし拡張機能との違い"
+            data-en="How MaskClean compares to typical screen-blur extensions"
+          >従来の画面ぼかし拡張機能との違い</h2>
+          <p
+            data-ja="既存ツールのユーザーレビューで最も多かった「サイトが表示崩れする」「日本の書式が漏れる」「モザイクが見栄え悪い」を根本解決しました。"
+            data-en="Built directly from the top complaints of existing blur extensions: broken websites, messy visuals, and missed local business formats."
+          >既存ツールのユーザーレビューで最も多かった「サイトが表示崩れする」「日本の書式が漏れる」「モザイクが見栄え悪い」を根本解決しました。</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-ja="比較項目" data-en="Capability">比較項目</th>
+                <th class="highlight-col">MaskClean</th>
+                <th data-ja="一般的な海外ぼかし拡張機能" data-en="Typical Blur Extensions">一般的な海外ぼかし拡張機能</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-ja="普段のWebサイトへの影響" data-en="Impact on everyday websites">普段のWebサイトへの影響</td>
+                <td class="highlight-col"><span class="badge-good" data-ja="ゼロ（activeTab オンデマンド実行）" data-en="Zero (on-demand activeTab only)">ゼロ（activeTab オンデマンド実行）</span></td>
+                <td><span class="badge-weak" data-ja="全サイト常駐で一部サイトが壊れる例あり" data-en="Always-on scripts can break sites">全サイト常駐で一部サイトが壊れる例あり</span></td>
+              </tr>
+              <tr>
+                <td data-ja="ダミーデータ置換モード" data-en="Reversible Fake Data Mode">ダミーデータ置換モード</td>
+                <td class="highlight-col"><span class="badge-good" data-ja="対応（一貫したダミー社名・金額に置換）" data-en="Yes (consistent realistic fake values)">対応（一貫したダミー社名・金額に置換）</span></td>
+                <td><span class="badge-weak" data-ja="ぼかし・黒塗りのみが多い" data-en="Usually blur/blackout only">ぼかし・黒塗りのみが多い</span></td>
+              </tr>
+              <tr>
+                <td data-ja="日本実務フォーマット検出" data-en="Japanese Business PII Detection">日本実務フォーマット検出</td>
+                <td class="highlight-col"><span class="badge-good" data-ja="インボイスT番号・全角電話・円・住所・社名" data-en="Invoice T-IDs, JP phones, Yen, addresses, corp names">インボイスT番号・全角電話・円・住所・社名</span></td>
+                <td><span class="badge-weak" data-ja="英語メール・米国電話番号のみ" data-en="Mostly English emails & US phones">英語メール・米国電話番号のみ</span></td>
+              </tr>
+              <tr>
+                <td data-ja="ページ内容のクラウド送信" data-en="Cloud upload of page data">ページ内容のクラウド送信</td>
+                <td class="highlight-col"><span class="badge-good" data-ja="一切なし（100%ローカル完結）" data-en="Never (100% on-device)">一切なし（100%ローカル完結）</span></td>
+                <td><span class="badge-weak" data-ja="ツールにより外部API送信あり" data-en="Varies by vendor">ツールにより外部API送信あり</span></td>
+              </tr>
+              <tr>
+                <td data-ja="安全なスクショ一発保存" data-en="1-Click Safe PNG Screenshot">安全なスクショ一発保存</td>
+                <td class="highlight-col"><span class="badge-good" data-ja="無料プランから標準搭載" data-en="Included free">無料プランから標準搭載</span></td>
+                <td><span class="badge-weak" data-ja="別ツール併用が必要" data-en="Often requires separate tool">別ツール併用が必要</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker" data-ja="PRICING" data-en="PRICING">PRICING</div>
+          <h2
+            data-ja="まずは無料で試して、必要な人だけProへ。"
+            data-en="Start free. Upgrade once when you want spotless demos."
+          >まずは無料で試して、必要な人だけProへ。</h2>
+          <p
+            data-ja="アカウント登録不要ですぐに使えます。Proライセンスは月額または買い切りから選べます。"
+            data-en="No account required to get started. Choose monthly or one-time lifetime access for Pro."
+          >アカウント登録不要ですぐに使えます。Proライセンスは月額または買い切りから選べます。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-name">Free</div>
+            <div class="price-amount">$0 <span class="price-unit" data-ja="/ ずっと無料" data-en="/ forever">/ ずっと無料</span></div>
+            <ul class="price-list">
+              <li><span class="trust-check">✓</span> <span data-ja="クリックで任意の要素をぼかし・黒塗り（無制限）" data-en="Unlimited click-to-blur & redact picker">クリックで任意の要素をぼかし・黒塗り（無制限）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="基本の自動検出（メール・電話・クレカ・APIキー）" data-en="Auto-detect emails, phone numbers, cards, API keys">基本の自動検出（メール・電話・クレカ・APIキー）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="安全なPNGスクリーンショット保存" data-en="1-click safe PNG screenshot download">安全なPNGスクリーンショット保存</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="キーボードショートカット（Alt+Shift+M / P / R）" data-en="Keyboard shortcuts (Alt+Shift+M / P / R)">キーボードショートカット（Alt+Shift+M / P / R）</span></li>
+            </ul>
+            <a
+              id="freeInstallBtn"
+              href="#liveDemoShell"
+              class="btn btn-secondary"
+              data-ja="Chromeウェブストア公開準備中（デモを試す）"
+              data-en="Coming Soon on Chrome Web Store (Try Demo)"
+            >Chromeウェブストア公開準備中（デモを試す）</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-name">MaskClean Pro</div>
+            <div class="price-amount">$5 <span class="price-unit" data-ja="/ 月" data-en="/ month">/ 月</span></div>
+            <div class="price-alt" data-ja="または $29 買い切り（追加費用なし・最大3端末）" data-en="or $29 one-time lifetime license (up to 3 devices)">または $29 買い切り（追加費用なし・最大3端末）</div>
+            <ul class="price-list">
+              <li><span class="trust-check">✓</span> <span data-ja="Freeプランの全機能" data-en="Everything in Free">Freeプランの全機能</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="ダミー置換モード（自然な日本語・英語ダミー文字）" data-en="Reversible Fake Data Mode (JP & EN)">ダミー置換モード（自然な日本語・英語ダミー文字）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="日本実務パック（金額・インボイス番号・住所・社名）" data-en="Business & JP Pack (Prices, Invoice IDs, Addresses, Org names)">日本実務パック（金額・インボイス番号・住所・社名）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="カスタムNGワード登録（社外秘の案件名など）" data-en="Custom keyword blocklist">カスタムNGワード登録（社外秘の案件名など）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="サイトごとのマスク位置を記憶＆ワンクリック適用" data-en="Remember & re-apply masked areas per domain">サイトごとのマスク位置を記憶＆ワンクリック適用</span></li>
+            </ul>
+            <a
+              id="proBuyBtn"
+              href="mailto:take.app.support@gmail.com?subject=MaskClean%20Pro%20Inquiry"
+              class="btn btn-primary"
+              data-ja="Pro公開準備中（お問い合わせ）"
+              data-en="Pro Coming Soon (Contact Support)"
+            >Pro公開準備中（お問い合わせ）</a>
+          </div>
+        </div>
+
+        <p
+          class="price-note"
+          data-ja="※ 決済および領収書発行は Lemon Squeezy により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。"
+          data-en="Payments & tax invoices are securely processed by Lemon Squeezy. Paste your license key inside the extension popup to unlock Pro immediately."
+        >※ 決済および領収書発行は Lemon Squeezy により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">FAQ</div>
+          <h2 data-ja="よくある質問" data-en="Frequently Asked Questions">よくある質問</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-ja="閲覧中の画面データや顧客情報が外部サーバーに送られませんか？" data-en="Does MaskClean ever upload my webpage data or screenshots?">閲覧中の画面データや顧客情報が外部サーバーに送られませんか？</summary>
+            <p
+              data-ja="一切送信されません。機密情報の検出・ぼかし・ダミー置換・スクリーンショット生成はすべてお使いのブラウザ内（100%オンデバイス）で完結します。外部通信が発生するのは、Proライセンスキーを入力して認証ボタンを押した時の Lemon Squeezy 認証APIのみです。"
+              data-en="Never. Detection, blurring, fake-data masking, and PNG screenshots run 100% locally inside your browser. The only network call is when you explicitly activate a Pro license key via Lemon Squeezy."
+            >一切送信されません。機密情報の検出・ぼかし・ダミー置換・スクリーンショット生成はすべてお使いのブラウザ内（100%オンデバイス）で完結します。外部通信が発生するのは、Proライセンスキーを入力して認証ボタンを押した時の Lemon Squeezy 認証APIのみです。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-ja="ダミー置換モードを使うと、元の顧客データや入力フォームが書き換わってしまいませんか？" data-en="Does Fake Data Mode change my actual database or form inputs?">ダミー置換モードを使うと、元の顧客データや入力フォームが書き換わってしまいませんか？</summary>
+            <p
+              data-ja="いいえ。ブラウザ画面上の表示テキストのみを一時的に差し替える仕組みであり、サーバーのデータは一切変更されません。入力欄（input / textarea）の中身も破壊せず、視覚的なぼかしのみを適用します。Alt+Shift+R または「全解除」で即座に元の表示へ戻ります。"
+              data-en="No. It only swaps visible display text temporarily in your browser tab—never touching your backend or mutating input field values. Press Alt+Shift+R or Reset to restore everything instantly."
+            >いいえ。ブラウザ画面上の表示テキストのみを一時的に差し替える仕組みであり、サーバーのデータは一切変更されません。入力欄（input / textarea）の中身も破壊せず、視覚的なぼかしのみを適用します。Alt+Shift+R または「全解除」で即座に元の表示へ戻ります。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-ja="Chrome 以外のブラウザ（Edge や Brave）でも使えますか？" data-en="Does it work on Microsoft Edge, Brave, or Arc?">Chrome 以外のブラウザ（Edge や Brave）でも使えますか？</summary>
+            <p
+              data-ja="はい。Google Chrome に加え、Microsoft Edge・Brave・Arc・Vivaldi などの Chromium 系ブラウザでそのまま動作します。"
+              data-en="Yes! MaskClean works on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based browsers."
+            >はい。Google Chrome に加え、Microsoft Edge・Brave・Arc・Vivaldi などの Chromium 系ブラウザでそのまま動作します。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-ja="動かないページはありますか？" data-en="Are there any pages where Chrome extensions cannot run?">動かないページはありますか？</summary>
+            <p
+              data-ja="Chromeのセキュリティ仕様上、chrome:// で始まる設定画面やChromeウェブストアのページでは拡張機能を実行できません。それ以外の通常のWebアプリ（Gmail、freee、マネーフォワード、Salesforce、Stripe、Notion、管理画面全般など）で動作します。"
+              data-en="Per Chrome's security rules, extensions cannot run on chrome:// internal pages or the Chrome Web Store itself. All standard web apps (Gmail, CRMs, Stripe, Notion, accounting dashboards, admin panels) are supported."
+            >Chromeのセキュリティ仕様上、chrome:// で始まる設定画面やChromeウェブストアのページでは拡張機能を実行できません。それ以外の通常のWebアプリ（Gmail、freee、マネーフォワード、Salesforce、Stripe、Notion、管理画面全般など）で動作します。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 MaskClean. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+        <a href="./terms.html" data-ja="利用規約・特商法表記" data-en="Terms & Disclosure">利用規約・特商法表記</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

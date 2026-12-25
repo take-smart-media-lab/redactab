@@ -64,21 +64,21 @@
           <li data-ja="マスクモード設定（ぼかし・黒塗り・ダミー置換）、ぼかし強度、表示言語（JA/EN）" data-en="Mask mode (Blur / Redact / Fake Data), blur intensity, and UI language">マスクモード設定（ぼかし・黒塗り・ダミー置換）、ぼかし強度、表示言語（JA/EN）</li>
           <li data-ja="自動検出カテゴリのON/OFF、ユーザーが登録したカスタムNGワード" data-en="Detection category toggles and your custom keyword blocklist">自動検出カテゴリのON/OFF、ユーザーが登録したカスタムNGワード</li>
           <li data-ja="Proユーザーが「このサイトの選択箇所を記憶」で明示的に保存したCSSセレクタ" data-en="Element CSS selectors explicitly saved by Pro users for per-site presets">Proユーザーが「このサイトの選択箇所を記憶」で明示的に保存したCSSセレクタ</li>
-          <li data-ja="Proライセンスの認証状態（ライセンスキーおよびインスタンスID）" data-en="Pro license activation status (license key and instance ID)">Proライセンスの認証状態（ライセンスキーおよびインスタンスID）</li>
+          <li data-ja="Proライセンスの認証状態（ライセンスキーおよびアクティベーションID）" data-en="Pro license activation status (license key and activation ID)">Proライセンスの認証状態（ライセンスキーおよびアクティベーションID）</li>
         </ul>
 
         <h2 data-ja="3. 外部通信が発生する唯一のケース（Proライセンス認証）" data-en="3. External Network Communication (Pro License Only)">3. 外部通信が発生する唯一のケース（Proライセンス認証）</h2>
         <p
-          data-ja="無料プランのユーザーに対しては、MaskClean は一切の外部通信を行いません。Proプランをご購入いただき、ご自身でライセンスキーを入力して「認証」ボタンを押した場合に限り、決済およびライセンス管理代行サービスである Lemon Squeezy の公式API（https://api.lemonsqueezy.com）へライセンスキーを送信し、有効性の確認を行います。この通信に閲覧中のページ情報や個人データは一切含まれません。"
-          data-en="For Free users, MaskClean makes zero external network requests. Only when a user enters a Pro license key and clicks Activate does MaskClean contact Lemon Squeezy's license API (https://api.lemonsqueezy.com) to activate, validate, or deactivate that license key. No webpage content or browsing data is ever included."
-        >無料プランのユーザーに対しては、MaskClean は一切の外部通信を行いません。Proプランをご購入いただき、ご自身でライセンスキーを入力して「認証」ボタンを押した場合に限り、決済およびライセンス管理代行サービスである Lemon Squeezy の公式API（https://api.lemonsqueezy.com）へライセンスキーを送信し、有効性の確認を行います。この通信に閲覧中のページ情報や個人データは一切含まれません。</p>
+          data-ja="無料プランのユーザーに対しては、MaskClean は一切の外部通信を行いません。Proプランをご購入いただき、ご自身でライセンスキーを入力して認証した場合に限り、決済およびライセンス管理代行サービスである Polar の公式API（https://api.polar.sh）へライセンスキーおよびアクティベーションIDを送信し、有効化・解除・定期的な有効性確認（7日ごと）を行います。これらの通信に閲覧中のページ情報や個人データは一切含まれません。"
+          data-en="For Free users, MaskClean makes zero external network requests. Only when a user activates a Pro license key does MaskClean contact Polar's license API (https://api.polar.sh) with the license key and activation ID for activation, deactivation, and periodic validity checks (every 7 days). No webpage content or browsing data is ever included."
+        >無料プランのユーザーに対しては、MaskClean は一切の外部通信を行いません。Proプランをご購入いただき、ご自身でライセンスキーを入力して認証した場合に限り、決済およびライセンス管理代行サービスである Polar の公式API（https://api.polar.sh）へライセンスキーおよびアクティベーションIDを送信し、有効化・解除・定期的な有効性確認（7日ごと）を行います。これらの通信に閲覧中のページ情報や個人データは一切含まれません。</p>
 
         <h2 data-ja="4. Chrome拡張機能の権限とその利用目的" data-en="4. Chrome Extension Permissions Explained">4. Chrome拡張機能の権限とその利用目的</h2>
         <ul>
           <li data-ja="activeTab：ユーザーがMaskCleanアイコンまたはショートカットを押した現在のタブにのみ、マスク処理とスクリーンショット撮影を行うために使用します。" data-en="activeTab: Grants temporary access strictly to the current tab only when you click MaskClean or trigger a shortcut, for applying masks or taking a safe screenshot.">activeTab：ユーザーがMaskCleanアイコンまたはショートカットを押した現在のタブにのみ、マスク処理とスクリーンショット撮影を行うために使用します。</li>
           <li data-ja="scripting：ユーザー操作時にのみマスク用スクリプトをオンデマンド注入し、未使用時に他のWebサイトへ影響を与えないために使用します。" data-en="scripting: Injects the masking script on demand only when activated, ensuring zero impact on websites when idle.">scripting：ユーザー操作時にのみマスク用スクリプトをオンデマンド注入し、未使用時に他のWebサイトへ影響を与えないために使用します。</li>
           <li data-ja="storage：設定情報・カスタムワード・サイト別プリセット・ライセンス状態をローカル保存するために使用します。" data-en="storage: Saves your preferences, custom keywords, domain presets, and license state locally.">storage：設定情報・カスタムワード・サイト別プリセット・ライセンス状態をローカル保存するために使用します。</li>
-          <li data-ja="host_permissions（https://api.lemonsqueezy.com/*）：Proライセンスキーの有効性確認通信のみに使用します。" data-en="host_permissions (https://api.lemonsqueezy.com/*): Used exclusively for Lemon Squeezy Pro license verification.">host_permissions（https://api.lemonsqueezy.com/*）：Proライセンスキーの有効性確認通信のみに使用します。</li>
+          <li data-ja="host_permissions（https://api.polar.sh/*）：Proライセンスキーの有効性確認通信のみに使用します。" data-en="host_permissions (https://api.polar.sh/*): Used exclusively for Polar Pro license verification.">host_permissions（https://api.polar.sh/*）：Proライセンスキーの有効性確認通信のみに使用します。</li>
         </ul>
 
         <h2 data-ja="5. Chrome ウェブストア ユーザーデータポリシーの遵守" data-en="5. Chrome Web Store Limited Use Compliance">5. Chrome ウェブストア ユーザーデータポリシーの遵守</h2>

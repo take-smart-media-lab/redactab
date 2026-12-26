@@ -1,5 +1,5 @@
 /**
- * MaskClean Landing Page & Legal Pages Interactive Controller
+ * RedacTab Landing Page & Legal Pages Interactive Controller
  * - Bilingual JA / EN switch (persisted in localStorage + supports ?lang=en / ?lang=ja)
  * - Interactive live Before/After Demo (Original / Blur / Redact / Fake Data + Click-to-blur rows)
  */
@@ -11,7 +11,7 @@
     const q = params.get('lang');
     if (q === 'en' || q === 'ja') return q;
     try {
-      const saved = localStorage.getItem('maskclean_site_lang');
+      const saved = localStorage.getItem('redactab_site_lang');
       if (saved === 'en' || saved === 'ja') return saved;
     } catch (_e) {}
     return navigator.language && navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en';
@@ -24,7 +24,7 @@
     currentLang = lang;
     document.documentElement.lang = lang;
     try {
-      localStorage.setItem('maskclean_site_lang', lang);
+      localStorage.setItem('redactab_site_lang', lang);
     } catch (_e) {}
 
     document.querySelectorAll('[data-ja][data-en]').forEach((el) => {

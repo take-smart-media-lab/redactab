@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaskClean — 画面共有の機密情報ぼかし＆ダミー置換 Chrome拡張機能 | Screen Share Blur & Fake Data</title>
+  <title>RedacTab — インボイス・社名・金額の画面共有ぼかし＆ダミー置換 Chrome拡張機能 | On-Demand Tab Blur & Fake Data</title>
   <meta
     name="description"
-    content="Zoom・Google Meetの画面共有やマニュアル撮影前に、メール・電話番号・金額・インボイス番号・社名をワンクリックでぼかし＆自然なダミー文字に置換。100%ローカル処理・最小権限で普段のWebサイトを壊さないChrome拡張機能。"
+    content="オンライン会議の画面共有やマニュアル撮影前に、インボイス番号・社名・金額・メール・電話番号を1秒でぼかし＆自然なダミー置換。100%ローカル処理・activeTab最小権限で普段のWebサイトを壊さないChrome拡張機能。"
   />
-  <meta property="og:title" content="MaskClean — 画面共有の機密情報ぼかし＆ダミー置換 Chrome拡張機能" />
+  <meta property="og:title" content="RedacTab — インボイス・社名・金額の画面共有ぼかし＆ダミー置換 Chrome拡張機能" />
   <meta
     property="og:description"
     content="サイトを壊さない最小権限設計。日本実務フォーマット（インボイス番号・円金額・社名）対応＆ダミーデータ置換モード搭載。100%オンデバイス処理。"
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "MaskClean",
+    "name": "RedacTab",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Chrome, Edge, Brave (Chromium)",
     "offers": [
@@ -47,7 +47,7 @@
         "name": "閲覧中のWebページのデータは外部サーバーに送信されますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "いいえ。MaskCleanは100%お使いのブラウザ内で完結します。ページ内容・URL・スクリーンショットが外部サーバーへ送信されることは一切ありません。"
+          "text": "いいえ。RedacTabは100%お使いのブラウザ内で完結します。ページ内容・URL・スクリーンショットが外部サーバーへ送信されることは一切ありません。"
         }
       },
       {
@@ -55,7 +55,7 @@
         "name": "他のぼかし拡張機能のように、普段使っているサイトが表示崩れしたり重くなったりしませんか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MaskCleanは全サイト常時アクセス権限（all_urls）を要求せず、ボタンを押した現在のタブ（activeTab）にのみ動作します。未使用時はどのWebサイトにも一切影響を与えません。"
+          "text": "RedacTabは全サイト常時アクセス権限（all_urls）を要求せず、ボタンを押した現在のタブ（activeTab）にのみ動作します。未使用時はどのWebサイトにも一切影響を与えません。"
         }
       },
       {
@@ -74,8 +74,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/icon128.png" alt="MaskClean icon" width="30" height="30" />
-        <span>MaskClean</span>
+        <img src="./assets/icon128.png" alt="RedacTab icon" width="30" height="30" />
+        <span>RedacTab</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -117,7 +117,7 @@
           <p
             class="hero-lead"
             data-ja="Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。"
-            data-en="Hide client names, emails, prices, tax IDs, and API keys before Zoom calls, Loom demos, or help docs. Zero-impact activeTab design means MaskClean never slows down or breaks websites when you aren't using it."
+            data-en="Hide client names, emails, prices, tax IDs, and API keys before video calls, demos, or help docs. Zero-impact activeTab design means RedacTab never slows down or breaks websites when you aren't using it."
           >Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。</p>
 
           <div class="hero-cta">
@@ -132,7 +132,7 @@
               href="#comparison"
               class="btn btn-secondary"
               data-ja="他ツールとの違いを見る"
-              data-en="Why MaskClean?"
+              data-en="Why RedacTab?"
             >他ツールとの違いを見る</a>
           </div>
 
@@ -144,7 +144,7 @@
         </div>
 
         <!-- Live Interactive Sandbox -->
-        <div id="liveDemoShell" class="demo-shell demo-mode-fake" aria-label="Interactive MaskClean Demo">
+        <div id="liveDemoShell" class="demo-shell demo-mode-fake" aria-label="Interactive RedacTab Demo">
           <div class="demo-topbar">
             <div class="demo-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -268,7 +268,7 @@
             <h3 data-ja="最小権限＆100%オンデバイス" data-en="Zero-Break Minimal Permissions">最小権限＆100%オンデバイス</h3>
             <p
               data-ja="「すべてのWebサイトのデータを読み取る」権限は要求しません。アイコンを押したタブにだけ動作するため、普段使うサイトが重くなったり表示崩れする心配がなく、企業の情シス審査にも通りやすい構成です。"
-              data-en="No scary all-sites permission. MaskClean only runs on the active tab when you click it—never breaking everyday browsing and never uploading page content to any server."
+              data-en="No scary all-sites permission. RedacTab only runs on the active tab when you click it—never breaking everyday browsing and never uploading page content to any server."
             >「すべてのWebサイトのデータを読み取る」権限は要求しません。アイコンを押したタブにだけ動作するため、普段使うサイトが重くなったり表示崩れする心配がなく、企業の情シス審査にも通りやすい構成です。</p>
           </article>
         </div>
@@ -282,7 +282,7 @@
           <div class="section-kicker" data-ja="COMPARISON" data-en="COMPARISON">COMPARISON</div>
           <h2
             data-ja="従来の画面ぼかし拡張機能との違い"
-            data-en="How MaskClean compares to typical screen-blur extensions"
+            data-en="How RedacTab compares to typical screen-blur extensions"
           >従来の画面ぼかし拡張機能との違い</h2>
           <p
             data-ja="既存ツールのユーザーレビューで最も多かった「サイトが表示崩れする」「日本の書式が漏れる」「モザイクが見栄え悪い」を根本解決しました。"
@@ -295,8 +295,8 @@
             <thead>
               <tr>
                 <th data-ja="比較項目" data-en="Capability">比較項目</th>
-                <th class="highlight-col">MaskClean</th>
-                <th data-ja="一般的な海外ぼかし拡張機能" data-en="Typical Blur Extensions">一般的な海外ぼかし拡張機能</th>
+                <th class="highlight-col">RedacTab</th>
+                <th data-ja="一般的な画面ぼかし拡張機能" data-en="Typical Blur Extensions">一般的な画面ぼかし拡張機能</th>
               </tr>
             </thead>
             <tbody>
@@ -313,7 +313,7 @@
               <tr>
                 <td data-ja="日本実務フォーマット検出" data-en="Japanese Business PII Detection">日本実務フォーマット検出</td>
                 <td class="highlight-col"><span class="badge-good" data-ja="インボイスT番号・全角電話・円・住所・社名" data-en="Invoice T-IDs, JP phones, Yen, addresses, corp names">インボイスT番号・全角電話・円・住所・社名</span></td>
-                <td><span class="badge-weak" data-ja="英語メール・米国電話番号のみ" data-en="Mostly English emails & US phones">英語メール・米国電話番号のみ</span></td>
+                <td><span class="badge-weak" data-ja="日本の業務書式（インボイスT番号・全角電話・社名等）は非対応が多い" data-en="Often lack JP business formats (Invoice T-IDs, full-width phones, corp names)">日本の業務書式（インボイスT番号・全角電話・社名等）は非対応が多い</span></td>
               </tr>
               <tr>
                 <td data-ja="ページ内容のクラウド送信" data-en="Cloud upload of page data">ページ内容のクラウド送信</td>
@@ -323,7 +323,7 @@
               <tr>
                 <td data-ja="安全なスクショ一発保存" data-en="1-Click Safe PNG Screenshot">安全なスクショ一発保存</td>
                 <td class="highlight-col"><span class="badge-good" data-ja="無料プランから標準搭載" data-en="Included free">無料プランから標準搭載</span></td>
-                <td><span class="badge-weak" data-ja="別ツール併用が必要" data-en="Often requires separate tool">別ツール併用が必要</span></td>
+                <td><span class="badge-weak" data-ja="別ツール併用が必要な場合が多い" data-en="Often requires a separate tool">別ツール併用が必要な場合が多い</span></td>
               </tr>
             </tbody>
           </table>
@@ -354,7 +354,7 @@
               <li><span class="trust-check">✓</span> <span data-ja="クリックで任意の要素をぼかし・黒塗り（無制限）" data-en="Unlimited click-to-blur & redact picker">クリックで任意の要素をぼかし・黒塗り（無制限）</span></li>
               <li><span class="trust-check">✓</span> <span data-ja="基本の自動検出（メール・電話・クレカ・APIキー）" data-en="Auto-detect emails, phone numbers, cards, API keys">基本の自動検出（メール・電話・クレカ・APIキー）</span></li>
               <li><span class="trust-check">✓</span> <span data-ja="安全なPNGスクリーンショット保存" data-en="1-click safe PNG screenshot download">安全なPNGスクリーンショット保存</span></li>
-              <li><span class="trust-check">✓</span> <span data-ja="キーボードショートカット（Alt+Shift+M / P / R）" data-en="Keyboard shortcuts (Alt+Shift+M / P / R)">キーボードショートカット（Alt+Shift+M / P / R）</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="キーボードショートカット（Alt+Shift+X / P / R）" data-en="Keyboard shortcuts (Alt+Shift+X / P / R)">キーボードショートカット（Alt+Shift+X / P / R）</span></li>
             </ul>
             <a
               id="freeInstallBtn"
@@ -366,7 +366,7 @@
           </div>
 
           <div class="price-card featured">
-            <div class="price-name">MaskClean Pro</div>
+            <div class="price-name">RedacTab Pro</div>
             <div class="price-amount">$5 <span class="price-unit" data-ja="/ 月" data-en="/ month">/ 月</span></div>
             <div class="price-alt" data-ja="または $29 買い切り（追加費用なし・最大3端末）" data-en="or $29 one-time lifetime license (up to 3 devices)">または $29 買い切り（追加費用なし・最大3端末）</div>
             <ul class="price-list">
@@ -383,7 +383,7 @@
               rel="noopener noreferrer"
               class="btn btn-primary"
               data-ja="Proライセンスを購入する"
-              data-en="Get MaskClean Pro"
+              data-en="Get RedacTab Pro"
             >Proライセンスを購入する</a>
           </div>
         </div>
@@ -406,7 +406,7 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary data-ja="閲覧中の画面データや顧客情報が外部サーバーに送られませんか？" data-en="Does MaskClean ever upload my webpage data or screenshots?">閲覧中の画面データや顧客情報が外部サーバーに送られませんか？</summary>
+            <summary data-ja="閲覧中の画面データや顧客情報が外部サーバーに送られませんか？" data-en="Does RedacTab ever upload my webpage data or screenshots?">閲覧中の画面データや顧客情報が外部サーバーに送られませんか？</summary>
             <p
               data-ja="一切送信されません。機密情報の検出・ぼかし・ダミー置換・スクリーンショット生成はすべてお使いのブラウザ内（100%オンデバイス）で完結します。外部通信が発生するのは、Proライセンスの認証・解除および7日ごとの有効性確認（Polar 公式ライセンスAPI）のみです。"
               data-en="Never. Detection, blurring, fake-data masking, and PNG screenshots run 100% locally inside your browser. The only network calls are for Pro license activation, deactivation, and periodic 7-day validation via Polar's license API."
@@ -425,7 +425,7 @@
             <summary data-ja="Chrome 以外のブラウザ（Edge や Brave）でも使えますか？" data-en="Does it work on Microsoft Edge, Brave, or Arc?">Chrome 以外のブラウザ（Edge や Brave）でも使えますか？</summary>
             <p
               data-ja="はい。Google Chrome に加え、Microsoft Edge・Brave・Arc・Vivaldi などの Chromium 系ブラウザでそのまま動作します。"
-              data-en="Yes! MaskClean works on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based browsers."
+              data-en="Yes! RedacTab works on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based browsers."
             >はい。Google Chrome に加え、Microsoft Edge・Brave・Arc・Vivaldi などの Chromium 系ブラウザでそのまま動作します。</p>
           </details>
 
@@ -443,7 +443,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 MaskClean. All rights reserved.</div>
+      <div>
+        <div>© 2026 RedacTab by Take. All rights reserved.</div>
+        <div style="font-size: 12px; margin-top: 6px; opacity: 0.78;" data-ja="※記載の会社名・サービス名・製品名は各社の商標または登録商標です。RedacTabはこれら各社と提携・公認されたものではありません。" data-en="All third-party company and product names are trademarks of their respective owners. RedacTab is independent and unaffiliated.">※記載の会社名・サービス名・製品名は各社の商標または登録商標です。RedacTabはこれら各社と提携・公認されたものではありません。</div>
+      </div>
       <div class="footer-links">
         <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
         <a href="./terms.html" data-ja="利用規約・特商法表記" data-en="Terms & Disclosure">利用規約・特商法表記</a>

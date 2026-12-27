@@ -14,13 +14,12 @@
     content="サイトを壊さない最小権限設計。日本実務フォーマット（インボイス番号・円金額・社名）対応＆ダミーデータ置換モード搭載。100%オンデバイス処理。"
   />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://take-smart-media-lab.github.io/redactab/" />
+  <meta property="og:url" content="https://take-smart-media-lab.github.io/redactab/" />
+  <meta property="og:image" content="https://take-smart-media-lab.github.io/redactab/assets/icon128.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@Takeappproject" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -66,6 +65,22 @@
           "text": "表示上のテキストを一時的に差し替えるだけで、フォーム入力欄やサーバー側のデータベースは変更しません。ワンクリック（Alt+Shift+R）で即座に元の表示に戻せます。"
         }
       }
+      {
+        "@type": "Question",
+        "name": "Chrome 以外のブラウザ（Edge や Brave）でも使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。Google Chrome に加え、Microsoft Edge・Brave・Arc・Vivaldi などの Chromium 系デスクトップブラウザでそのまま動作します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "動かないページはありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chromeのセキュリティ仕様上、chrome:// で始まる設定画面やChromeウェブストアのページでは拡張機能を実行できません。それ以外の通常のWebアプリ全般で動作します。"
+        }
+      }
     ]
   }
   </script>
@@ -89,7 +104,7 @@
         <button id="langSwitchBtn" class="lang-switch" type="button">English</button>
         <a
           id="headerCta"
-          href="https://chromewebstore.google.com/detail/cninbhmpcfghhdedkeccnibonbicehne"
+          href="https://chromewebstore.google.com/detail/cnlnbhmpcfghhdedkeccnibonbicehne"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary btn-sm"
@@ -118,14 +133,14 @@
 
           <p
             class="hero-lead"
-            data-ja="Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。"
-            data-en="Hide client names, emails, prices, tax IDs, and API keys before video calls, demos, or help docs. Zero-impact activeTab design means RedacTab never slows down or breaks websites when you aren't using it."
-          >Zoom商談・操作マニュアル撮影・デモ録画の前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。</p>
+            data-ja="Zoom商談・ライブ画面共有・デモ録画・1枚スクショの前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。"
+            data-en="Hide client names, emails, prices, tax IDs, and API keys before live screen sharing, Zoom demos, recordings, or 1-click screenshots. Zero-impact activeTab design means RedacTab never slows down or breaks websites when idle."
+          >Zoom商談・ライブ画面共有・デモ録画・1枚スクショの前に、顧客名・金額・メール・インボイス番号・APIキーをワンクリック保護。全サイト常時監視をしない最小権限設計だから、普段のサイトが壊れません。</p>
 
           <div class="hero-cta">
             <a
               id="heroInstallBtn"
-              href="https://chromewebstore.google.com/detail/cninbhmpcfghhdedkeccnibonbicehne"
+              href="https://chromewebstore.google.com/detail/cnlnbhmpcfghhdedkeccnibonbicehne"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
@@ -159,11 +174,11 @@
           <div class="demo-controls">
             <div class="mode-tabs" role="group" aria-label="Demo mask mode">
               <button type="button" class="mode-tab" data-demo-mode="original" data-ja="原文" data-en="Original">原文</button>
-              <button type="button" class="mode-tab" data-demo-mode="blur" data-ja="ぼかし" data-en="Blur">ぼかし</button>
-              <button type="button" class="mode-tab" data-demo-mode="redact" data-ja="黒塗り" data-en="Redact">黒塗り</button>
-              <button type="button" class="mode-tab is-active" data-demo-mode="fake" data-ja="ダミー置換" data-en="Fake Data">ダミー置換</button>
+              <button type="button" class="mode-tab" data-demo-mode="blur" data-ja="ぼかし (Free)" data-en="Blur (Free)">ぼかし (Free)</button>
+              <button type="button" class="mode-tab" data-demo-mode="redact" data-ja="黒塗り (Free)" data-en="Redact (Free)">黒塗り (Free)</button>
+              <button type="button" class="mode-tab is-active" data-demo-mode="fake" data-ja="ダミー置換 (PRO)" data-en="Fake Data (PRO)">ダミー置換 (PRO)</button>
             </div>
-            <span class="demo-hint" data-ja="モード切替＆行クリックでお試し" data-en="Switch mode or click any row">モード切替＆行クリックでお試し</span>
+            <span class="demo-hint" data-ja="ぼかし/黒塗りは無料・ダミー置換＆金額/社名はPro" data-en="Blur & Redact are Free · Fake Data & Business Pack are Pro">ぼかし/黒塗りは無料・ダミー置換＆金額/社名はPro</span>
           </div>
 
           <div class="demo-body">
@@ -199,7 +214,7 @@
                     </td>
                     <td>
                       <span class="mask-token" data-orig="k.sato@next-shoji.co.jp" data-fake="demo-user@example.com">demo-user@example.com</span><br />
-                      <span class="mask-token" data-orig="03-5555-1234" data-fake="03-0000-0000" data-orig-en="(415) 890-1234" data-fake-en="(555) 010-2040">03-0000-0000</span>
+                      <span class="mask-token" data-orig="03-5555-1234" data-fake="03-0000-0001" data-orig-en="(415) 890-1234" data-fake-en="(555) 010-2040">03-0000-0001</span>
                     </td>
                     <td>
                       <span class="mask-token" data-orig="T1234567890123" data-fake="T0000000000000">T0000000000000</span><br />
@@ -213,10 +228,10 @@
                     </td>
                     <td>
                       <span class="mask-token" data-orig="misaki@cloud-kikaku.jp" data-fake="contact@example.jp">contact@example.jp</span><br />
-                      <span class="mask-token" data-orig="090-8765-4321" data-fake="03-0000-0000" data-orig-en="(212) 445-8890" data-fake-en="(555) 010-2040">03-0000-0000</span>
+                      <span class="mask-token" data-orig="090-8765-4321" data-fake="090-0000-0002" data-orig-en="(212) 445-8890" data-fake-en="(555) 010-2041">090-0000-0002</span>
                     </td>
                     <td>
-                      <span class="mask-token" data-orig="〒150-0001" data-fake="〒100-0000" data-orig-en="INV-90284" data-fake-en="INV-00001">〒100-0000</span><br />
+                      <span class="mask-token" data-orig="〒150-0001" data-fake="〒100-0000" data-orig-en="〒150-0001" data-fake-en="〒100-0000">〒100-0000</span><br />
                       <span class="mask-token" data-orig="880,000円" data-fake="12,000円" data-orig-en="$8,800.00" data-fake-en="$120.00">12,000円</span>
                     </td>
                   </tr>
@@ -362,7 +377,7 @@
             </ul>
             <a
               id="freeInstallBtn"
-              href="https://chromewebstore.google.com/detail/cninbhmpcfghhdedkeccnibonbicehne"
+              href="https://chromewebstore.google.com/detail/cnlnbhmpcfghhdedkeccnibonbicehne"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-secondary"
@@ -396,9 +411,9 @@
 
         <p
           class="price-note"
-          data-ja="※ 決済および領収書発行は Polar（Merchant of Record）により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。"
-          data-en="Payments & tax invoices are securely processed by Polar (Merchant of Record). Paste your license key inside the extension popup to unlock Pro immediately."
-        >※ 決済および領収書発行は Polar（Merchant of Record）により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。</p>
+          data-ja="※ 決済および領収書発行は海外の Merchant of Record（Polar）により安全に処理されます（日本の適格請求書・インボイスT番号発行には非対応）。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。"
+          data-en="Payments and receipts are securely processed by Polar (overseas Merchant of Record; Japanese Qualified Invoice T-number is not issued). Paste your license key inside the extension popup to unlock Pro immediately."
+        >※ 決済および領収書発行は海外の Merchant of Record（Polar）により安全に処理されます（日本の適格請求書・インボイスT番号発行には非対応）。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。</p>
       </div>
     </section>
 
@@ -454,6 +469,10 @@
         <div style="font-size: 12px; margin-top: 6px; opacity: 0.78;" data-ja="※記載の会社名・サービス名・製品名は各社の商標または登録商標です。RedacTabはこれら各社と提携・公認されたものではありません。" data-en="All third-party company and product names are trademarks of their respective owners. RedacTab is independent and unaffiliated.">※記載の会社名・サービス名・製品名は各社の商標または登録商標です。RedacTabはこれら各社と提携・公認されたものではありません。</div>
       </div>
       <div class="footer-links">
+        <a href="https://cellcloak.pages.dev/suite.html" target="_blank" rel="noopener noreferrer" data-ja="Takeの3製品一覧" data-en="All Tools by Take">Takeの3製品一覧</a>
+        <a href="https://cellcloak.pages.dev/" target="_blank" rel="noopener noreferrer">CellCloak</a>
+        <a href="https://take-smart-media-lab.github.io/guideclean/" target="_blank" rel="noopener noreferrer">GuideClean</a>
+        <a href="https://x.com/Takeappproject" target="_blank" rel="noopener noreferrer">X (@Takeappproject)</a>
         <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
         <a href="./terms.html" data-ja="利用規約・特商法表記" data-en="Terms & Disclosure">利用規約・特商法表記</a>
       </div>

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://take-smart-media-lab.github.io/redactab/sitemap.xml
+
+Sitemap: https://redactab.takeappproject.com/sitemap.xml

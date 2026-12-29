@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://take-smart-media-lab.github.io/redactab/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://redactab.takeappproject.com/</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://take-smart-media-lab.github.io/redactab/privacy.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://redactab.takeappproject.com/privacy.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://take-smart-media-lab.github.io/redactab/terms.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://redactab.takeappproject.com/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

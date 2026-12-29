@@ -2,11 +2,11 @@
 
 > 100% on-device Chrome extension for live screen sharing, demo recording, and 1-click safe screenshots — blurs, redacts, or replaces emails, phones, prices, JP invoice T-numbers, and company names with zero cloud uploads.
 
-- Official Page & Live Demo: https://take-smart-media-lab.github.io/redactab/
+- Official Page & Live Demo: https://redactab.takeappproject.com/
 - Chrome Web Store: https://chromewebstore.google.com/detail/cnlnbhmpcfghhdedkeccnibonbicehne
-- Privacy Policy: https://take-smart-media-lab.github.io/redactab/privacy.html
-- Terms & Disclosure: https://take-smart-media-lab.github.io/redactab/terms.html
-- Sister Products (Take Local-First Studio): https://cellcloak.pages.dev/suite.html
-  - CellCloak (CSV/Excel repair & reversible AI cloak): https://cellcloak.pages.dev/
-  - GuideClean (Click-to-capture SOP & Excel .xlsx evidence): https://take-smart-media-lab.github.io/guideclean/
+- Privacy Policy: https://redactab.takeappproject.com/privacy.html
+- Terms & Disclosure: https://redactab.takeappproject.com/terms.html
+- Sister Products (Take Local-First Studio): https://takeappproject.com/
+  - CellCloak (CSV/Excel repair & reversible AI cloak): https://cellcloak.takeappproject.com/
+  - GuideClean (Click-to-capture SOP & Excel .xlsx evidence): https://guideclean.takeappproject.com/
 - Support: take.app.support@gmail.com
